@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>StellarCasino — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <meta name="description" content="Demo landing page and slot machine (scatter demo). Prototype only — not for real money." />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">StellarCasino<span class="tag">Demo</span></h1>
+      <nav class="nav">
+        <a href="#features">Features</a>
+        <a href="#demo">Slot Demo</a>
+        <a href="#signup" class="cta">Sign Up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h2>Play thrilling slots — demo only</h2>
+          <p>Mobile-first prototype with a working slot-demo that demonstrates a "scatter" symbol triggering free spins. No real money, no accounts.</p>
+          <a href="#demo" class="btn">Try the slot demo</a>
+        </div>
+        <div class="hero-image" aria-hidden="true">
+          <!-- decorative -->
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="container features">
+      <h3>Core features (prototype)</h3>
+      <ul>
+        <li>Responsive layout (desktop & mobile)</li>
+        <li>Slot demo with scatter symbol and free-spin bonus</li>
+        <li>Signup mock form (no backend)</li>
+      </ul>
+    </section>
+
+    <section id="demo" class="demo container">
+      <h3>Slot Machine — Scatter Demo</h3>
+      <p class="muted">Press <strong>Spin</strong>. Getting <strong>3 or more Scatter</strong> anywhere awards free spins.</p>
+
+      <div class="slot-wrapper" aria-live="polite">
+        <div class="reels" id="reels">
+          <!-- Reels populated by JS -->
+        </div>
+
+        <div class="controls">
+          <label>
+            Bet:
+            <select id="bet">
+              <option value="1">1</option>
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+          <button id="spinBtn" class="btn primary">Spin</button>
+          <button id="autoplayBtn" class="btn">Autoplay 10</button>
+        </div>
+
+        <div class="status" id="status">
+          Balance: <span id="balance">1000</span> | Last win: <span id="lastWin">0</span>
+        </div>
+
+        <div class="log" id="log" aria-hidden="true"></div>
+      </div>
+
+      <template id="reel-template">
+        <div class="reel">
+          <div class="symbol">?</div>
+          <div class="symbol">?</div>
+          <div class="symbol">?</div>
+        </div>
+      </template>
+    </section>
+
+    <section id="signup" class="container signup">
+      <h3>Create an account (mock)</h3>
+      <form id="signupForm" novalidate>
+        <div class="row">
+          <label>
+            Email
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" placeholder="••••••••" minlength="8" required />
+          </label>
+        </div>
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="ageCheck" required />
+            I confirm I am 18+ (demo only)
+          </label>
+        </div>
+        <div class="row">
+          <button type="submit" class="btn primary">Create Demo Account</button>
+        </div>
+        <p class="muted small">This is a demo. No account is created and no money is accepted.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> StellarCasino — Demo. For educational/prototype purposes only.</p>
+      <p class="muted small">This demo does not accept real money. Building a lawful gambling platform requires licences, certified RNG, secure backends, and compliant payment processing.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
